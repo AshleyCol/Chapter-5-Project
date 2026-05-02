@@ -1,35 +1,28 @@
 #include <iostream>
+#include <fstream>
 
 using namespace std;
 
 int main()
 {
-    int population = 0;
-    float growth = 0;
-    float days = 0;
-    int counter = 1;
+    ifstream file("LineUp.txt");
+    if (!file) {
+            cout << "File does not exist!" << endl;
+            return 1;
+    }
+    
+    string first = "ZZZZZZZZZZZZZZZZZ";
+    string name;
 
-
-    cout << "How many starting organisms are there?\n";
-    cin >> population;
-    cout << "What percent of organisms do they grow each day?\n";
-    cin >> growth;
-    cout << "How many days does it measure?\n";
-    cin >> days;
-
-
-    if (population < 2 || growth < 0 || days < 1) {
-        cout << "not within parameters";
-        return 1;
+    while (file >> name) {
+        cout << name << endl;
+        if (name < first) {
+            first = name;
+        }
     }
 
-    while (days > 0) {
-        population = population + (population * (growth / 100));
-        cout << "After " << counter << " days the population is " << population << "\n";
-        days = days - 1;
-        counter = ++counter;
-    }
+    cout << "\nThe First person in line is " << first;
 
-
+    file.close();
     return 0;
 }
